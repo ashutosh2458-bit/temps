@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#B4D7CD" />
+    <meta
+      name="description"
+      content="A simple browser canvas for making social graphics and saving them as JPG files."
+    />
+    <title>Canvas | Social graphics editor</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Canvas editor home">
+          <span class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span class="brand-copy">
+            <strong id="app-title">Canvas</strong>
+            <small>Social graphics editor</small>
+          </span>
+        </a>
+
+        <div class="topbar-actions">
+          <span class="canvas-size-chip">Square canvas <b>1080 × 1080</b></span>
+          <button class="save-button" id="save-jpg" type="button">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M10 2.5v9m0 0 3.5-3.5M10 11.5 6.5 8M3.5 13v3.5h13V13" />
+            </svg>
+            Save JPG
+          </button>
+        </div>
+      </header>
+
+      <main class="editor-layout">
+        <nav class="tool-rail" aria-label="Drawing tools">
+          <button class="tool-button active" id="brush-tool" type="button" aria-pressed="true" title="Brush">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m14.5 5.5 4 4M4 20c3.8-.2 5.6-1.2 7.5-3.1l8-8a2.8 2.8 0 0 0-4-4l-8 8C5.6 16.8 4.6 18.2 4 20Z" />
+              <path d="M4 20c1.2-.1 2.1-.4 2.8-.9" />
+            </svg>
+            <span>Brush</span>
+          </button>
+          <button class="tool-button" id="eraser-tool" type="button" aria-pressed="false" title="Eraser">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m8.2 5.8 10 10a2 2 0 0 1 0 2.8l-1 1H8.8l-5-5a2 2 0 0 1 0-2.8l4.4-4.4a2 2 0 0 1 2.8 0Z" />
+              <path d="m7 17 5.5-5.5M13 19.5h6" />
+            </svg>
+            <span>Eraser</span>
+          </button>
+          <div class="rail-separator"></div>
+          <div class="rail-hint" aria-hidden="true">DRAW</div>
+        </nav>
+
+        <section class="canvas-stage" aria-label="Drawing workspace">
+          <div class="workspace-meta">
+            <span class="workspace-label"><i></i> White workspace</span>
+            <span class="pixel-label">1080 × 1080 px</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas
+              id="drawing-canvas"
+              width="1080"
+              height="1080"
+              aria-label="Blank white square canvas. Click and drag to draw."
+            ></canvas>
+          </div>
+          <p class="canvas-help">Click and drag on the canvas to draw.</p>
+        </section>
+
+        <aside class="inspector" aria-label="Tool settings">
+          <div class="inspector-heading">
+            <div>
+              <p class="eyebrow">TOOL SETTINGS</p>
+              <h1 id="tool-panel-title">Brush</h1>
+            </div>
+            <span class="mint-orb" aria-hidden="true"></span>
+          </div>
+
+          <section class="setting-group" aria-labelledby="size-heading">
+            <div class="setting-label-row">
+              <label id="size-heading" for="brush-size">Brush size</label>
+              <output id="brush-size-value" for="brush-size">18 px</output>
+            </div>
+            <input id="brush-size" type="range" min="1" max="80" value="18" />
+            <div class="range-ends"><span>Fine</span><span>Bold</span></div>
+          </section>
+
+          <section class="setting-group palette-group" aria-labelledby="palette-heading">
+            <div class="setting-label-row">
+              <h2 id="palette-heading">Color palette</h2>
+            </div>
+            <div class="swatches" role="group" aria-label="Brush color palette">
+              <button class="color-swatch selected" id="color-ink" type="button" data-color="#20312D" aria-label="Ink" aria-pressed="true" style="--swatch:#20312D"></button>
+              <button class="color-swatch" id="color-mint" type="button" data-color="#7EA99B" aria-label="Sage" aria-pressed="false" style="--swatch:#7EA99B"></button>
+              <button class="color-swatch" id="color-coral" type="button" data-color="#E7785B" aria-label="Coral" aria-pressed="false" style="--swatch:#E7785B"></button>
+              <button class="color-swatch" id="color-gold" type="button" data-color="#E7B65D" aria-label="Gold" aria-pressed="false" style="--swatch:#E7B65D"></button>
+              <button class="color-swatch" id="color-rose" type="button" data-color="#CF9AA2" aria-label="Rose" aria-pressed="false" style="--swatch:#CF9AA2"></button>
+              <button class="color-swatch" id="color-lavender" type="button" data-color="#A39BCB" aria-label="Lavender" aria-pressed="false" style="--swatch:#A39BCB"></button>
+            </div>
+            <div class="current-color-row">
+              <span id="current-color-dot" class="current-color-dot" style="--current-color:#20312D"></span>
+              <span id="current-color-value">Ink</span>
+            </div>
+          </section>
+
+          <section class="setting-group shape-group" id="eraser-shape-panel" aria-labelledby="shape-heading" hidden>
+            <div class="setting-label-row">
+              <h2 id="shape-heading">Eraser shape</h2>
+            </div>
+            <div class="shape-options" role="group" aria-label="Eraser shape">
+              <button class="shape-choice active" id="shape-round" type="button" aria-pressed="true">
+                <span class="shape-preview round-preview" aria-hidden="true"></span>
+                <span>Round</span>
+              </button>
+              <button class="shape-choice" id="shape-square" type="button" aria-pressed="false">
+                <span class="shape-preview square-preview" aria-hidden="true"></span>
+                <span>Square</span>
+              </button>
+            </div>
+          </section>
+
+          <div class="inspector-bottom">
+            <div class="tip-card">
+              <span class="tip-icon" aria-hidden="true">✦</span>
+              <p>Keep it simple. Your drawing stays on this canvas until you save it.</p>
+            </div>
+            <p class="download-status" id="download-status" aria-live="polite">Ready to create.</p>
+          </div>
+        </aside>
+      </main>
+    </div>
+    <script type="module" src="loader.js"></script>
+  </body>
+</html>
