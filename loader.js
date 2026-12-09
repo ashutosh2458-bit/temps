@@ -1,4 +1,6 @@
 const canvas = document.getElementById("drawing-canvas");
+const canvasWrap = canvas.parentElement;
+const eraserCursor = document.getElementById("eraser-cursor");
 const context = canvas.getContext("2d", { alpha: false });
 const status = document.getElementById("download-status");
 const sizeInput = document.getElementById("brush-size");
@@ -14,6 +16,8 @@ const colorButtons = [
 
 let wasm;
 let drawing = false;
+let activeTool = "brush";
+let activeEraserShape = "round";
 
 function rgbFromHex(hex) {
   const value = hex.replace("#", "");
@@ -60,6 +64,9 @@ function chooseTool(tool) {
 
   setPressed(brushButton, tool === "brush", "tool-button");
   setPressed(eraserButton, tool === "eraser", "tool-button");
+  activeTool = tool;
+  canvasWrap.classList.toggle("eraser-active", tool === "eraser");
+  eraserCursor.hidden = true;
   panelTitle.textContent = tool === "brush" ? "Brush" : "Eraser";
   shapePanel.hidden = tool !== "eraser";
   wasm.set_tool(tool === "brush" ? 0 : 1);
@@ -70,6 +77,8 @@ function chooseShape(shape) {
   const squareButton = document.getElementById("shape-square");
   setPressed(roundButton, shape === "round", "shape-choice");
   setPressed(squareButton, shape === "square", "shape-choice");
+  activeEraserShape = shape;
+  eraserCursor.classList.toggle("square", shape === "square");
   wasm.set_eraser_shape(shape === "round" ? 0 : 1);
 }
 
@@ -90,6 +99,24 @@ function pointOnCanvas(event) {
     x: (event.clientX - bounds.left) * (canvas.width / bounds.width),
     y: (event.clientY - bounds.top) * (canvas.height / bounds.height),
   };
+}
+
+function updateEraserCursor(event) {
+  const bounds = canvas.getBoundingClientRect();
+  const insideCanvas = event.clientX >= bounds.left && event.clientX <= bounds.right
+    && event.clientY >= bounds.top && event.clientY <= bounds.bottom;
+  if (activeTool !== "eraser" || !insideCanvas) {
+    eraserCursor.hidden = true;
+    return;
+  }
+
+  const cssSize = Number(sizeInput.value) * (bounds.width / canvas.width);
+  eraserCursor.style.width = `${cssSize}px`;
+  eraserCursor.style.height = `${cssSize}px`;
+  eraserCursor.style.left = `${event.clientX - bounds.left}px`;
+  eraserCursor.style.top = `${event.clientY - bounds.top}px`;
+  eraserCursor.classList.toggle("square", activeEraserShape === "square");
+  eraserCursor.hidden = false;
 }
 
 function startEditor(instance) {
@@ -115,16 +142,24 @@ function startEditor(instance) {
     wasm.set_brush_size(size);
     sizeOutput.value = `${size} px`;
     sizeOutput.textContent = `${size} px`;
+    if (activeTool === "eraser" && !eraserCursor.hidden) {
+      eraserCursor.style.width = `${size * (canvas.clientWidth / canvas.width)}px`;
+      eraserCursor.style.height = `${size * (canvas.clientWidth / canvas.width)}px`;
+    }
   });
 
+  canvas.addEventListener("pointerenter", updateEraserCursor);
+  canvas.addEventListener("pointerleave", () => { eraserCursor.hidden = true; });
   canvas.addEventListener("pointerdown", (event) => {
     event.preventDefault();
+    updateEraserCursor(event);
     drawing = true;
     canvas.setPointerCapture(event.pointerId);
     const point = pointOnCanvas(event);
     wasm.begin_stroke(point.x, point.y);
   });
   canvas.addEventListener("pointermove", (event) => {
+    updateEraserCursor(event);
     if (!drawing) return;
     const point = pointOnCanvas(event);
     wasm.continue_stroke(point.x, point.y);

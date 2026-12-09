@@ -100,11 +100,19 @@ button { color: inherit; }
 .workspace-label i { width: 7px; height: 7px; border-radius: 50%; background: var(--mint-deep); }
 .pixel-label { font-variant-numeric: tabular-nums; }
 .canvas-wrap {
+  position: relative;
   width: min(100%, min(68vh, 690px)); aspect-ratio: 1; flex: 0 1 auto;
   display: flex; align-items: stretch; justify-content: stretch; background: #FFF;
   box-shadow: var(--shadow); border: 1px solid #E2E8E4; border-radius: 3px; overflow: hidden;
 }
 #drawing-canvas { display: block; width: 100%; height: 100%; background: #FFF; touch-action: none; cursor: crosshair; }
+.canvas-wrap.eraser-active #drawing-canvas { cursor: none; }
+.eraser-cursor {
+  position: absolute; z-index: 1; box-sizing: content-box; width: 18px; height: 18px;
+  border: 2px solid var(--ink); border-radius: 50%; transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.eraser-cursor.square { border-radius: 0; }
 .canvas-help { margin: 13px 0 0; color: #8A9691; font-size: 10px; }
 
 .inspector {
