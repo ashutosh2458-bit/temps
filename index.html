@@ -93,6 +93,7 @@
           <section class="setting-group palette-group" aria-labelledby="palette-heading">
             <div class="setting-label-row">
               <h2 id="palette-heading">Color palette</h2>
+              <span class="palette-badge">6 presets</span>
             </div>
             <div class="swatches" role="group" aria-label="Brush color palette">
               <button class="color-swatch selected" id="color-ink" type="button" data-color="#20312D" aria-label="Ink" aria-pressed="true" style="--swatch:#20312D"></button>
@@ -101,6 +102,21 @@
               <button class="color-swatch" id="color-gold" type="button" data-color="#E7B65D" aria-label="Gold" aria-pressed="false" style="--swatch:#E7B65D"></button>
               <button class="color-swatch" id="color-rose" type="button" data-color="#CF9AA2" aria-label="Rose" aria-pressed="false" style="--swatch:#CF9AA2"></button>
               <button class="color-swatch" id="color-lavender" type="button" data-color="#A39BCB" aria-label="Lavender" aria-pressed="false" style="--swatch:#A39BCB"></button>
+            </div>
+            <div class="custom-color-card">
+              <span class="custom-color-mark" aria-hidden="true"></span>
+              <div class="custom-color-copy">
+                <label for="custom-color">Custom color</label>
+                <span>Pick any shade</span>
+              </div>
+              <input
+                id="custom-color"
+                class="custom-color-input"
+                type="color"
+                value="#20312D"
+                aria-label="Choose a custom brush color"
+                title="Choose a custom brush color"
+              />
             </div>
             <div class="current-color-row">
               <span id="current-color-dot" class="current-color-dot" style="--current-color:#20312D"></span>

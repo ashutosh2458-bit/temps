@@ -87,8 +87,7 @@ button { color: inherit; }
 }
 .tool-button svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .tool-button:hover { background: var(--mint-soft); color: var(--ink); }
-.tool-button.active { background: var(--mint); color: #17352E; border-color: #A3CFC1; }
-.tool-button#eraser-tool.active { border-width: 2px; }
+.tool-button.active { background: var(--mint); color: #17352E; border: 2px solid #A3CFC1; }
 .rail-separator { width: 30px; height: 1px; margin: 7px 0 5px; background: var(--line); }
 .rail-hint { color: #A1ADA7; font-size: 8px; font-weight: 700; letter-spacing: 0.16em; writing-mode: vertical-rl; margin-top: 3px; }
 
@@ -142,13 +141,48 @@ button { color: inherit; }
 }
 .range-ends { display: flex; justify-content: space-between; margin-top: 9px; color: #A0AAA5; font-size: 9px; }
 .palette-group { padding-bottom: 19px; }
-.swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 9px 7px; }
+.palette-badge {
+  padding: 4px 7px; border: 1px solid #D7E7DF; border-radius: 999px;
+  background: #F6FAF8; color: #789188; font-size: 8px; font-weight: 700; letter-spacing: 0.03em;
+}
+.swatches { display: grid; grid-template-columns: repeat(3, 32px); gap: 10px 11px; }
 .color-swatch {
   width: 29px; height: 29px; padding: 0; border: 3px solid white; border-radius: 50%; background: var(--swatch);
   cursor: pointer; box-shadow: 0 0 0 1px transparent; transition: transform 120ms ease, box-shadow 120ms ease;
 }
 .color-swatch:hover { transform: scale(1.09); }
 .color-swatch.active { box-shadow: 0 0 0 2px var(--ink); }
+.custom-color-card {
+  position: relative; display: flex; align-items: center; gap: 10px; margin-top: 16px; padding: 11px 10px 11px 13px;
+  overflow: hidden; border: 1px solid #DCE9E3; border-radius: 13px;
+  background: linear-gradient(115deg, #F8FBF9, #EAF3EF);
+  box-shadow: 0 5px 14px rgba(37, 60, 51, 0.06);
+}
+.custom-color-card::before {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 4px;
+  background: linear-gradient(180deg, var(--mint-deep), var(--coral), #A39BCB);
+}
+.custom-color-mark {
+  position: relative; flex: 0 0 27px; width: 27px; height: 27px; border-radius: 9px;
+  background: linear-gradient(135deg, var(--mint), #F1C8A5 52%, #B1A9D8);
+  box-shadow: inset 0 0 0 1px rgba(32, 49, 45, 0.08);
+}
+.custom-color-mark::after {
+  content: "+"; position: absolute; inset: 0; display: grid; place-items: center;
+  color: #29443B; font-size: 17px; font-weight: 600; line-height: 1;
+}
+.custom-color-copy { display: grid; flex: 1; min-width: 0; gap: 3px; }
+.custom-color-copy label { color: #415B51; font-size: 10px; font-weight: 700; cursor: pointer; }
+.custom-color-copy span { color: #8A9B93; font-size: 8px; }
+.custom-color-input {
+  flex: 0 0 43px; width: 43px; height: 36px; padding: 3px; overflow: hidden;
+  border: 1px solid #CADDD3; border-radius: 10px; background: #FFF; cursor: pointer;
+  box-shadow: 0 2px 6px rgba(37, 60, 51, 0.08); transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.custom-color-input:hover { transform: translateY(-1px); box-shadow: 0 4px 9px rgba(37, 60, 51, 0.13); }
+.custom-color-input::-webkit-color-swatch-wrapper { padding: 0; }
+.custom-color-input::-webkit-color-swatch { border: 0; border-radius: 6px; }
+.custom-color-input::-moz-color-swatch { border: 0; border-radius: 6px; }
 .current-color-row { display: flex; align-items: center; gap: 8px; margin-top: 15px; color: #84918B; font-size: 10px; }
 .current-color-dot { width: 13px; height: 13px; border-radius: 50%; background: var(--current-color); }
 .current-color-row span:last-child { color: #53645E; font-weight: 600; }
@@ -179,7 +213,7 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid 
   .inspector { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: 170px minmax(210px, 1fr) minmax(170px, 0.8fr); gap: 0 20px; padding: 17px 22px; border-left: 0; border-top: 1px solid var(--line); overflow: visible; }
   .inspector-heading { grid-column: 1; grid-row: 1 / span 2; align-self: start; margin: 4px 0 0; }
   .setting-group { margin-bottom: 0; padding-bottom: 13px; }
-  .palette-group { border-bottom: 0; }
+  .palette-group { grid-column: 1 / -1; border-bottom: 0; }
   .shape-group { grid-column: 2; }
   .inspector-bottom { grid-column: 3; grid-row: 1 / span 2; align-self: center; margin: 0; }
   .tip-card { padding: 9px; }

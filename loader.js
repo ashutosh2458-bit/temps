@@ -5,6 +5,7 @@ const context = canvas.getContext("2d", { alpha: false });
 const status = document.getElementById("download-status");
 const sizeInput = document.getElementById("brush-size");
 const sizeOutput = document.getElementById("brush-size-value");
+const customColorInput = document.getElementById("custom-color");
 const colorButtons = [
   ["color-ink", "#20312D", "Ink"],
   ["color-mint", "#7EA99B", "Sage"],
@@ -40,7 +41,18 @@ function canvasDot(x, y, size, red, green, blue, erasing, shape) {
   context.fill();
 }
 
-function canvasSegment(startX, startY, endX, endY, size, red, green, blue, erasing, shape) {
+function canvasSegment(
+  startX,
+  startY,
+  endX,
+  endY,
+  size,
+  red,
+  green,
+  blue,
+  erasing,
+  shape,
+) {
   context.strokeStyle = erasing ? "#FFFFFF" : `rgb(${red}, ${green}, ${blue})`;
   context.lineWidth = Math.max(size, 1);
   context.lineCap = erasing && shape === 1 ? "square" : "round";
@@ -85,12 +97,28 @@ function chooseShape(shape) {
 function chooseColor(buttonId, hex, name) {
   const [red, green, blue] = rgbFromHex(hex);
   wasm.set_brush_color(red, green, blue);
+  customColorInput.value = hex;
   for (const [id] of colorButtons) {
     const button = document.getElementById(id);
     setPressed(button, id === buttonId, "color-swatch");
   }
-  document.getElementById("current-color-dot").style.setProperty("--current-color", hex);
+  document
+    .getElementById("current-color-dot")
+    .style.setProperty("--current-color", hex);
   document.getElementById("current-color-value").textContent = name;
+}
+
+function chooseCustomColor(hex) {
+  const normalizedHex = hex.toUpperCase();
+  const [red, green, blue] = rgbFromHex(normalizedHex);
+  wasm.set_brush_color(red, green, blue);
+  for (const [id] of colorButtons) {
+    setPressed(document.getElementById(id), false, "color-swatch");
+  }
+  document
+    .getElementById("current-color-dot")
+    .style.setProperty("--current-color", normalizedHex);
+  document.getElementById("current-color-value").textContent = normalizedHex;
 }
 
 function pointOnCanvas(event) {
@@ -103,8 +131,11 @@ function pointOnCanvas(event) {
 
 function updateEraserCursor(event) {
   const bounds = canvas.getBoundingClientRect();
-  const insideCanvas = event.clientX >= bounds.left && event.clientX <= bounds.right
-    && event.clientY >= bounds.top && event.clientY <= bounds.bottom;
+  const insideCanvas =
+    event.clientX >= bounds.left &&
+    event.clientX <= bounds.right &&
+    event.clientY >= bounds.top &&
+    event.clientY <= bounds.bottom;
   if (activeTool !== "eraser" || !insideCanvas) {
     eraserCursor.hidden = true;
     return;
@@ -128,14 +159,27 @@ function startEditor(instance) {
   wasm.set_brush_size(Number(sizeInput.value));
   chooseColor(...colorButtons[0]);
 
-  document.getElementById("brush-tool").addEventListener("click", () => chooseTool("brush"));
-  document.getElementById("eraser-tool").addEventListener("click", () => chooseTool("eraser"));
-  document.getElementById("shape-round").addEventListener("click", () => chooseShape("round"));
-  document.getElementById("shape-square").addEventListener("click", () => chooseShape("square"));
+  document
+    .getElementById("brush-tool")
+    .addEventListener("click", () => chooseTool("brush"));
+  document
+    .getElementById("eraser-tool")
+    .addEventListener("click", () => chooseTool("eraser"));
+  document
+    .getElementById("shape-round")
+    .addEventListener("click", () => chooseShape("round"));
+  document
+    .getElementById("shape-square")
+    .addEventListener("click", () => chooseShape("square"));
 
   for (const [id, color, name] of colorButtons) {
-    document.getElementById(id).addEventListener("click", () => chooseColor(id, color, name));
+    document
+      .getElementById(id)
+      .addEventListener("click", () => chooseColor(id, color, name));
   }
+  customColorInput.addEventListener("input", () =>
+    chooseCustomColor(customColorInput.value),
+  );
 
   sizeInput.addEventListener("input", () => {
     const size = Number(sizeInput.value);
@@ -149,7 +193,9 @@ function startEditor(instance) {
   });
 
   canvas.addEventListener("pointerenter", updateEraserCursor);
-  canvas.addEventListener("pointerleave", () => { eraserCursor.hidden = true; });
+  canvas.addEventListener("pointerleave", () => {
+    eraserCursor.hidden = true;
+  });
   canvas.addEventListener("pointerdown", (event) => {
     event.preventDefault();
     updateEraserCursor(event);
@@ -164,7 +210,9 @@ function startEditor(instance) {
     const point = pointOnCanvas(event);
     wasm.continue_stroke(point.x, point.y);
   });
-  const stopDrawing = () => { drawing = false; };
+  const stopDrawing = () => {
+    drawing = false;
+  };
   canvas.addEventListener("pointerup", stopDrawing);
   canvas.addEventListener("pointercancel", stopDrawing);
   canvas.addEventListener("lostpointercapture", stopDrawing);
@@ -184,14 +232,18 @@ function startEditor(instance) {
 
 async function loadEditor() {
   const response = await fetch("./pkg/social_canvas.wasm");
-  if (!response.ok) throw new Error("The WebAssembly file has not been built yet.");
+  if (!response.ok)
+    throw new Error("The WebAssembly file has not been built yet.");
   const imports = {
     env: {
       canvas_dot: canvasDot,
       canvas_segment: canvasSegment,
     },
   };
-  const { instance } = await WebAssembly.instantiate(await response.arrayBuffer(), imports);
+  const { instance } = await WebAssembly.instantiate(
+    await response.arrayBuffer(),
+    imports,
+  );
   startEditor(instance);
 }
 

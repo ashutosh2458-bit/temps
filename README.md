@@ -6,6 +6,7 @@ A small social graphics editor built with Rust and WebAssembly.
 
 - White square drawing workspace at 1080 × 1080 pixels
 - Brush with adjustable size and a color palette
+- Native custom color picker for choosing any brush color
 - Eraser with round and square shapes
 - 2 px eraser outline preview that follows the selected size and shape
 - JPG download through the browser
