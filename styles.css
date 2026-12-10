@@ -88,6 +88,7 @@ button { color: inherit; }
 .tool-button svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .tool-button:hover { background: var(--mint-soft); color: var(--ink); }
 .tool-button.active { background: var(--mint); color: #17352E; border-color: #A3CFC1; }
+.tool-button#eraser-tool.active { border-width: 2px; }
 .rail-separator { width: 30px; height: 1px; margin: 7px 0 5px; background: var(--line); }
 .rail-hint { color: #A1ADA7; font-size: 8px; font-weight: 700; letter-spacing: 0.16em; writing-mode: vertical-rl; margin-top: 3px; }
 
