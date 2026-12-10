@@ -6,14 +6,6 @@ const status = document.getElementById("download-status");
 const sizeInput = document.getElementById("brush-size");
 const sizeOutput = document.getElementById("brush-size-value");
 const customColorInput = document.getElementById("custom-color");
-const colorButtons = [
-  ["color-ink", "#20312D", "Ink"],
-  ["color-mint", "#7EA99B", "Sage"],
-  ["color-coral", "#E7785B", "Coral"],
-  ["color-gold", "#E7B65D", "Gold"],
-  ["color-rose", "#CF9AA2", "Rose"],
-  ["color-lavender", "#A39BCB", "Lavender"],
-];
 
 let wasm;
 let drawing = false;
@@ -94,27 +86,11 @@ function chooseShape(shape) {
   wasm.set_eraser_shape(shape === "round" ? 0 : 1);
 }
 
-function chooseColor(buttonId, hex, name) {
-  const [red, green, blue] = rgbFromHex(hex);
-  wasm.set_brush_color(red, green, blue);
-  customColorInput.value = hex;
-  for (const [id] of colorButtons) {
-    const button = document.getElementById(id);
-    setPressed(button, id === buttonId, "color-swatch");
-  }
-  document
-    .getElementById("current-color-dot")
-    .style.setProperty("--current-color", hex);
-  document.getElementById("current-color-value").textContent = name;
-}
-
-function chooseCustomColor(hex) {
+function applyBrushColor(hex) {
   const normalizedHex = hex.toUpperCase();
   const [red, green, blue] = rgbFromHex(normalizedHex);
   wasm.set_brush_color(red, green, blue);
-  for (const [id] of colorButtons) {
-    setPressed(document.getElementById(id), false, "color-swatch");
-  }
+  customColorInput.value = normalizedHex;
   document
     .getElementById("current-color-dot")
     .style.setProperty("--current-color", normalizedHex);
@@ -157,7 +133,7 @@ function startEditor(instance) {
   wasm.set_tool(0);
   wasm.set_eraser_shape(0);
   wasm.set_brush_size(Number(sizeInput.value));
-  chooseColor(...colorButtons[0]);
+  applyBrushColor(customColorInput.value);
 
   document
     .getElementById("brush-tool")
@@ -172,14 +148,9 @@ function startEditor(instance) {
     .getElementById("shape-square")
     .addEventListener("click", () => chooseShape("square"));
 
-  for (const [id, color, name] of colorButtons) {
-    document
-      .getElementById(id)
-      .addEventListener("click", () => chooseColor(id, color, name));
-  }
-  customColorInput.addEventListener("input", () =>
-    chooseCustomColor(customColorInput.value),
-  );
+  const applySelectedColor = () => applyBrushColor(customColorInput.value);
+  customColorInput.addEventListener("input", applySelectedColor);
+  customColorInput.addEventListener("change", applySelectedColor);
 
   sizeInput.addEventListener("input", () => {
     const size = Number(sizeInput.value);
