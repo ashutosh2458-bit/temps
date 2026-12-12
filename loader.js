@@ -80,6 +80,7 @@ function setPanel(panel) {
   const eraserButton = document.getElementById("eraser-tool");
   const shapePanel = document.getElementById("eraser-shape-panel");
   const panelTitle = document.getElementById("tool-panel-title");
+  const sizeHeading = document.getElementById("size-heading");
 
   activePanel = panel;
   setPressed(brushButton, panel === "brush", "tool-button");
@@ -91,6 +92,7 @@ function setPanel(panel) {
   );
   panelTitle.textContent =
     panel === "canvas" ? "Canvas" : panel === "brush" ? "Brush" : "Eraser";
+  sizeHeading.textContent = panel === "eraser" ? "Eraser size" : "Brush size";
   brushSizePanel.hidden = panel === "canvas";
   palettePanel.hidden = panel === "canvas";
   shapePanel.hidden = panel !== "eraser";

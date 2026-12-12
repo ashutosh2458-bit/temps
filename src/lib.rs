@@ -51,7 +51,7 @@ pub extern "C" fn set_eraser_shape(shape: u32) {
 #[no_mangle]
 pub extern "C" fn set_brush_size(size: f64) {
     let safe_size = if size.is_finite() {
-        size.clamp(1.0, 80.0)
+        size.clamp(1.0, 500.0)
     } else {
         18.0
     };
