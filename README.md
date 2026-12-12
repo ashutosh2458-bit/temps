@@ -5,6 +5,8 @@ A small social graphics editor built with Rust and WebAssembly.
 ## Features
 
 - White square drawing workspace at 1080 × 1080 pixels
+- Canvas tab with width and height controls in pixels, inches, centimeters, or millimeters
+- Adjustable PPI for physical canvas units, with existing artwork scaled when dimensions change
 - Brush with adjustable size and a color palette
 - Native custom color picker for choosing any brush color
 - Eraser with round and square shapes

@@ -25,7 +25,7 @@
         </a>
 
         <div class="topbar-actions">
-          <span class="canvas-size-chip">Square canvas <b>1080 × 1080</b></span>
+          <span class="canvas-size-chip">Canvas <b id="canvas-size-header">1080 × 1080 px</b></span>
           <button class="save-button" id="save-jpg" type="button">
             <svg viewBox="0 0 20 20" aria-hidden="true">
               <path d="M10 2.5v9m0 0 3.5-3.5M10 11.5 6.5 8M3.5 13v3.5h13V13" />
@@ -36,7 +36,7 @@
       </header>
 
       <main class="editor-layout">
-        <nav class="tool-rail" aria-label="Drawing tools">
+        <nav class="tool-rail" aria-label="Editor tools and panels">
           <button class="tool-button active" id="brush-tool" type="button" aria-pressed="true" title="Brush">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="m14.5 5.5 4 4M4 20c3.8-.2 5.6-1.2 7.5-3.1l8-8a2.8 2.8 0 0 0-4-4l-8 8C5.6 16.8 4.6 18.2 4 20Z" />
@@ -52,13 +52,20 @@
             <span>Eraser</span>
           </button>
           <div class="rail-separator"></div>
+          <button class="tool-button canvas-tab-button" id="canvas-tab" type="button" aria-pressed="false" title="Canvas settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3.5" y="4" width="17" height="16" rx="2" />
+              <path d="M8 8h8M8 12h5M8 16h8" />
+            </svg>
+            <span>Canvas</span>
+          </button>
           <div class="rail-hint" aria-hidden="true">DRAW</div>
         </nav>
 
         <section class="canvas-stage" aria-label="Drawing workspace">
           <div class="workspace-meta">
             <span class="workspace-label"><i></i> White workspace</span>
-            <span class="pixel-label">1080 × 1080 px</span>
+            <span class="pixel-label" id="canvas-size-label">1080 × 1080 px</span>
           </div>
           <div class="canvas-wrap">
             <canvas
@@ -81,7 +88,7 @@
             <span class="mint-orb" aria-hidden="true"></span>
           </div>
 
-          <section class="setting-group" aria-labelledby="size-heading">
+          <section class="setting-group" id="brush-size-panel" aria-labelledby="size-heading">
             <div class="setting-label-row">
               <label id="size-heading" for="brush-size">Brush size</label>
               <output id="brush-size-value" for="brush-size">18 px</output>
@@ -90,7 +97,7 @@
             <div class="range-ends"><span>Fine</span><span>Bold</span></div>
           </section>
 
-          <section class="setting-group palette-group" aria-labelledby="palette-heading">
+          <section class="setting-group palette-group" id="palette-panel" aria-labelledby="palette-heading">
             <div class="setting-label-row">
               <h2 id="palette-heading">Color palette</h2>
             </div>
@@ -113,6 +120,43 @@
               <span id="current-color-dot" class="current-color-dot" style="--current-color:#20312D"></span>
               <span id="current-color-value">Ink</span>
             </div>
+          </section>
+
+          <section class="setting-group canvas-size-panel" id="canvas-size-panel" aria-labelledby="canvas-size-heading" hidden>
+            <div class="setting-label-row">
+              <h2 id="canvas-size-heading">Canvas dimensions</h2>
+            </div>
+            <div class="canvas-dimension-grid">
+              <label class="canvas-field" for="canvas-width">
+                Width
+                <input id="canvas-width" type="number" min="1" step="any" value="1080" inputmode="decimal" />
+              </label>
+              <label class="canvas-field" for="canvas-height">
+                Height
+                <input id="canvas-height" type="number" min="1" step="any" value="1080" inputmode="decimal" />
+              </label>
+            </div>
+            <label class="canvas-field unit-field" for="canvas-unit">
+              Units
+              <select id="canvas-unit">
+                <option value="px">Pixels (px)</option>
+                <option value="in">Inches (in)</option>
+                <option value="cm">Centimeters (cm)</option>
+                <option value="mm">Millimeters (mm)</option>
+              </select>
+            </label>
+            <div class="canvas-resolution" id="canvas-resolution-row" hidden>
+              <label class="canvas-field" for="canvas-ppi">
+                Print resolution
+                <span class="resolution-input-row">
+                  <input id="canvas-ppi" type="number" min="24" max="2400" step="1" value="300" inputmode="numeric" />
+                  <span>pixels per inch</span>
+                </span>
+              </label>
+            </div>
+            <button class="canvas-apply-button" id="apply-canvas-size" type="button">Apply dimensions</button>
+            <p class="canvas-size-status" id="canvas-size-status" aria-live="polite">Current size: 1080 × 1080 px</p>
+            <p class="canvas-size-note">Existing artwork scales to fit the new dimensions. Physical units use the selected PPI.</p>
           </section>
 
           <section class="setting-group shape-group" id="eraser-shape-panel" aria-labelledby="shape-heading" hidden>

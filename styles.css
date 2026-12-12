@@ -197,6 +197,28 @@ button { color: inherit; }
 .shape-preview { display: block; width: 25px; height: 25px; border: 2px solid currentColor; }
 .round-preview { border-radius: 50%; }
 .square-preview { border-radius: 4px; }
+.canvas-size-panel { width: 100%; }
+.canvas-dimension-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-bottom: 13px; }
+.canvas-field { display: grid; gap: 6px; color: #53645E; font-size: 10px; font-weight: 700; }
+.canvas-field input, .canvas-field select {
+  width: 100%; min-width: 0; height: 38px; padding: 0 10px; border: 1px solid #D5E3DC;
+  border-radius: 9px; background: #FBFDFC; color: var(--ink); font-size: 11px; font-weight: 600;
+}
+.canvas-field input:focus, .canvas-field select:focus { border-color: #72A996; outline: 2px solid rgba(114, 169, 150, 0.18); }
+.unit-field { margin-bottom: 13px; }
+.canvas-resolution { margin: 0 0 14px; }
+.resolution-input-row { display: flex; align-items: center; gap: 9px; }
+.resolution-input-row input { flex: 0 0 94px; }
+.resolution-input-row > span { color: #819089; font-size: 9px; font-weight: 500; }
+.canvas-apply-button {
+  width: 100%; min-height: 38px; margin-top: 2px; border: 2px solid #A3CFC1; border-radius: 10px;
+  background: var(--mint); color: #17352E; font-size: 11px; font-weight: 700; cursor: pointer;
+  transition: background 120ms ease, transform 120ms ease;
+}
+.canvas-apply-button:hover { background: #A7D0C3; transform: translateY(-1px); }
+.canvas-size-status { min-height: 16px; margin: 12px 1px 0; color: #4E7668; font-size: 9px; line-height: 1.45; }
+.canvas-size-status.error { color: #B54F44; }
+.canvas-size-note { margin: 7px 1px 0; color: #899690; font-size: 8px; line-height: 1.45; }
 .inspector-bottom { margin-top: auto; padding-top: 5px; }
 .tip-card { display: flex; align-items: flex-start; gap: 9px; padding: 12px; border-radius: 12px; background: var(--mint-soft); }
 .tip-icon { color: #538572; font-size: 14px; line-height: 1; }
@@ -215,6 +237,7 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid 
   .setting-group { margin-bottom: 0; padding-bottom: 13px; }
   .palette-group { grid-column: 1 / -1; border-bottom: 0; }
   .shape-group { grid-column: 2; }
+  .canvas-size-panel { grid-column: 1 / -1; }
   .inspector-bottom { grid-column: 3; grid-row: 1 / span 2; align-self: center; margin: 0; }
   .tip-card { padding: 9px; }
 }
@@ -239,6 +262,7 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid 
   .setting-group { padding-bottom: 13px; margin: 0; }
   .palette-group { border-bottom: 0; }
   .shape-group { grid-column: 1 / -1; }
+  .canvas-size-panel { grid-column: 1 / -1; }
   .inspector-bottom { grid-column: 1 / -1; grid-row: auto; margin-top: 0; }
   .tip-card { display: none; }
   .download-status { margin-top: 0; }
